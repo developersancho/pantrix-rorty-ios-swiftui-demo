@@ -16,8 +16,13 @@ configs:
 # other HTTP path, `Pantrix.instrumentedSession()`.
 packages:
   Pantrix:
-    url: https://github.com/developersancho/pantrix-sdk-ios-spm
-    exactVersion: "1.0.0-beta.14"
+    # LOCAL SDK SOURCE (the pantrix-sdk-ios checkout next to this repo), so a demo build runs the SDK
+    # as it is on disk — every module compiled from source, same product names as the published
+    # package. To go back to the PUBLISHED binary package, swap the `path:` line for the two
+    # commented lines and run `Scripts/gen-demo.sh <this dir>` from the SDK repo.
+    path: ../../sdk/ios/pantrix-sdk-ios
+    # url: https://github.com/developersancho/pantrix-sdk-ios-spm
+    # exactVersion: "1.0.0-beta.15"
   Kingfisher:
     url: https://github.com/onevcat/Kingfisher
     from: "7.0.0"
@@ -124,8 +129,11 @@ targets:
             QaTest)  export PANTRIX_CONFIG="$SRCROOT/.pantrixrc.qatest" ;;
             Release) export PANTRIX_CONFIG="$SRCROOT/.pantrixrc.release" ;;
           esac
-          "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-spm/Scripts/pantrix-upload-dsym.sh" \
-            > /tmp/pantrix-dsym-swiftui-buildphase.log 2>&1 || true
+          # The uploader ships in the package: in the SPM checkout for the published package, in the SDK
+          # repo itself when `Pantrix` is the local path above.
+          UPLOADER="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-spm/Scripts/pantrix-upload-dsym.sh"
+          [ -f "$UPLOADER" ] || UPLOADER="$SRCROOT/../../sdk/ios/pantrix-sdk-ios/Scripts/pantrix-upload-dsym.sh"
+          "$UPLOADER" > /tmp/pantrix-dsym-swiftui-buildphase.log 2>&1 || true
 # One scheme per variant — the iOS analogue of Android's Build Variant dropdown. Shared so
 # `xcodebuild -scheme PantrixRortySwiftUI-Debug …` works after every regenerate.
 schemes:

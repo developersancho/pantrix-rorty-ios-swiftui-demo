@@ -1,5 +1,5 @@
 {
-  "originHash" : "6cc205e8246163b1bebebe5902962a8cd5cfd142f5f3b6b57023bb0df109d670",
+  "originHash" : "ff9b9a1a50c2220806e66162c684e4cddc0574f4cc7c5207f0f89394f06d8bb1",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -17,15 +17,6 @@
       "state" : {
         "revision" : "2ef543ee21d63734e1c004ad6c870255e8716c50",
         "version" : "7.12.0"
-      }
-    },
-    {
-      "identity" : "pantrix-sdk-ios-spm",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/developersancho/pantrix-sdk-ios-spm",
-      "state" : {
-        "revision" : "68d410c8badfe092d912f24cc564924633bf0262",
-        "version" : "1.0.0-beta.15"
       }
     },
     {

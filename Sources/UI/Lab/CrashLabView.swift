@@ -2,7 +2,7 @@
 //  CrashLabView.swift
 //  PantrixRortySwiftUI
 //
-//  Nine deliberate crashes, one per catcher family. PantrixCrash captures each and reports it on the
+//  Ten deliberate crashes, one per catcher family. PantrixCrash captures each and reports it on the
 //  NEXT launch — so the flow is: tap, app dies, reopen, look in the dashboard.
 //
 //  No view model: every row's whole job is to terminate the process. There is no state to manage and
@@ -40,6 +40,14 @@ struct CrashLabView: View {
             }
 
             Section {
+                CrashRow("Deep stack → fatalError()") { _ = DeepStack.descend(DeepStack.depth) }
+            } header: {
+                Text("Deep stack")
+            } footer: {
+                Text("Two functions calling each other 100 times in all, then a fatalError() — a stack well past the SDK's 64-frame cap with nothing to collapse. The report keeps the top 32 frames (the crash site first) and the bottom 32, and says how many it left out between them (framesOmitted).")
+            }
+
+            Section {
                 CrashRow("Stack overflow → SIGBUS") { DemoCrashMach.overflowStack() }
                 CrashRow("Write read-only page → SIGBUS") { DemoCrashMach.writeToReadOnlyPage() }
                 CrashRow("Illegal instruction → SIGILL") { DemoCrashMach.raiseIllegalInstruction() }
@@ -69,6 +77,27 @@ struct CrashLabView: View {
         }
         .navigationTitle("Crash Lab")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// A stack deeper than the SDK's 64-frame cap. Two functions alternate rather than one recursing into
+/// itself: identical consecutive frames are collapsed to five before the cap applies, so a
+/// self-recursion never reaches it. The work after each call keeps them from becoming tail calls (a
+/// release build would otherwise fold them into a loop and leave no frames at all), and
+/// `@inline(never)` keeps each call a real frame.
+private enum DeepStack {
+    /// Each round is two frames (`descend` + `descendOther`), so this is ~100 frames of the app's own.
+    static let depth = 50
+
+    @inline(never)
+    static func descend(_ remaining: Int) -> Int {
+        if remaining == 0 { fatalError("Pantrix Rorty SwiftUI demo: deep stack") }
+        return descendOther(remaining - 1) + 1
+    }
+
+    @inline(never)
+    static func descendOther(_ remaining: Int) -> Int {
+        descend(remaining) + 1
     }
 }
 
