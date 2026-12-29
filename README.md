@@ -64,8 +64,8 @@ dependencies:
 ```
 
 The umbrella `Pantrix` does `@_exported import PantrixCore` and **nothing else** — the add-ons are opt-in
-and not re-exported, so each is listed and imported explicitly. `import Pantrix` alone does not give you
-`PantrixCrash.enable()`.
+and not re-exported, so each is listed explicitly, and imported where it is used. `PantrixCrash` has nothing to call:
+`Pantrix.initialize` starts it in an app that lists it.
 
 ## 3. Swap the debug tools out of Release
 
@@ -112,8 +112,7 @@ SwiftUI has no `AppDelegate`. Initialisation goes in the `App` type's `init`, be
 @main
 struct PantrixRortySwiftUIApp: App {
     init() {
-        Pantrix.initialize(config: PantrixConfig(...))
-        PantrixCrash.enable()
+        Pantrix.initialize(with: PantrixConfig(...))   // starts the crash capture too
     }
 }
 ```

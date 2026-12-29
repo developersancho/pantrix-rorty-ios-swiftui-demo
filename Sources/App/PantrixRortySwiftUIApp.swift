@@ -8,7 +8,6 @@
 //
 
 import Pantrix
-import PantrixCrash
 import Resolver
 import SwiftUI
 
@@ -81,8 +80,7 @@ struct PantrixRortySwiftUIApp: App {
             // SDK actually behaves.
             config.enableRemoteConfig = true
         })
-
-        PantrixCrash.enable()
+        // No call for the crash capture: `initialize` starts it, because the app links PantrixCrash.
 
         var inspectorConfig = InspectorConfiguration()
         inspectorConfig.enablesShakeToOpen = true
