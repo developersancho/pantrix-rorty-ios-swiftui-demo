@@ -57,7 +57,7 @@ final class CharactersByIdsViewModel: MviViewModel<
 
         case let .selected(character):
             Pantrix.trackInteraction(.click, attributes: ["target": "related_character", "id": character.id])
-            Pantrix.track("character_opened", attributes: ["id": character.id, "name": character.name])
+            Pantrix.trackEvent("character_opened", attributes: ["id": character.id, "name": character.name])
             setEffect { .navigate(.characterDetail(character)) }
         }
     }
@@ -74,7 +74,7 @@ final class CharactersByIdsViewModel: MviViewModel<
                     $0.items = characters
                     $0.message = characters.isEmpty ? "No characters." : nil
                 }
-                Pantrix.track("page_loaded", attributes: ["resource": "character", "loaded": characters.count])
+                Pantrix.trackEvent("page_loaded", attributes: ["resource": "character", "loaded": characters.count])
             }
         )
     }

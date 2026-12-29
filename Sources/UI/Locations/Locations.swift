@@ -70,8 +70,8 @@ final class LocationsViewModel: PagedListViewModel<
             // it writes the name under **`element`**, the same key `trackTaps` and `trackedTap` use.
             // Same key everywhere means one query counts every row tap in the app; an ad-hoc `target`
             // would be a second vocabulary that no dashboard knows to add up.
-            PantrixTrack.tap("location_row", metadata: ["id": location.id])
-            Pantrix.track("location_opened", attributes: ["id": location.id, "name": location.name])
+            PantrixTrack.tap("location_row", attributes: ["id": location.id])
+            Pantrix.trackEvent("location_opened", attributes: ["id": location.id, "name": location.name])
             setEffect { .navigate(.locationDetail(location)) }
         }
     }
@@ -159,7 +159,7 @@ struct LocationDetailView: View {
 
             Section {
                 Button {
-                    Pantrix.track("location_residents_opened", attributes: [
+                    Pantrix.trackEvent("location_residents_opened", attributes: [
                         "id": location.id,
                         "count": location.residentIds.count
                     ])

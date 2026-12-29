@@ -47,7 +47,7 @@ struct CharacterDetailView: View {
 
             Section {
                 Button {
-                    Pantrix.track("character_episodes_opened", attributes: [
+                    Pantrix.trackEvent("character_episodes_opened", attributes: [
                         "id": character.id,
                         "count": character.episodeIds.count
                     ])

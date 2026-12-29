@@ -115,7 +115,7 @@ private struct CrashRow: View {
             // Recorded before the process dies. The crash itself is captured by PantrixCrash and
             // reported next launch; this custom event says which button was pressed, which is what
             // makes an unexpected crash distinguishable from a deliberate one.
-            Pantrix.track("crash_lab_triggered", attributes: ["trigger": title])
+            Pantrix.trackEvent("crash_lab_triggered", attributes: ["trigger": title])
             action()
         } label: {
             HStack(spacing: 12) {

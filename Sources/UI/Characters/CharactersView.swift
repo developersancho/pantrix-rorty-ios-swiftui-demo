@@ -37,7 +37,7 @@ struct CharactersView: View {
                     // and goes straight to the character's episodes.
                     .trackTaps(
                         "character_row",
-                        metadata: ["id": character.id],
+                        attributes: ["id": character.id],
                         onLongPress: { vm.onIntent(.longPressed(character)) }
                     ) {
                         vm.onIntent(.selected(character))

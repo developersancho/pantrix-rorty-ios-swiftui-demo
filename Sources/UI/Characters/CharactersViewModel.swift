@@ -49,11 +49,11 @@ final class CharactersViewModel: PagedListViewModel<
         case let .selected(character):
             // The `ui_click` is already on its way — the row's `trackTaps` sent it before this intent
             // arrived. Emitting it again here would double every tap in the funnel.
-            Pantrix.track("character_opened", attributes: ["id": character.id, "name": character.name])
+            Pantrix.trackEvent("character_opened", attributes: ["id": character.id, "name": character.name])
             setEffect { .navigate(.characterDetail(character)) }
 
         case let .longPressed(character):
-            Pantrix.track("character_episodes_shortcut", attributes: [
+            Pantrix.trackEvent("character_episodes_shortcut", attributes: [
                 "id": character.id,
                 "count": character.episodeIds.count
             ])

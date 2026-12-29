@@ -144,10 +144,10 @@ class PagedListViewModel<S: PagedListState, I: MviIntent, E: MviEffect>: MviView
     func trackFilterChange(extra: [String: Any] = [:]) {
         var attributes: [String: Any] = ["name": state.query]
         attributes.merge(extra) { _, new in new }
-        Pantrix.track("\(resourceName)_list_filtered", attributes: attributes)
+        Pantrix.trackEvent("\(resourceName)_list_filtered", attributes: attributes)
     }
 
     private func trackPageLoaded(_ count: Int) {
-        Pantrix.track("page_loaded", attributes: ["resource": resourceName, "loaded": count])
+        Pantrix.trackEvent("page_loaded", attributes: ["resource": resourceName, "loaded": count])
     }
 }

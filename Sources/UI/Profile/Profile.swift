@@ -19,7 +19,7 @@ enum ProfileContract {
     struct State: MviState {
         /// Mirrors the SDK's user state for display. The SDK persists the user id internally but
         /// exposes no getter, so the screen keeps its own copy in `UserDefaults` to survive relaunch.
-        /// `cdId` needs no mirror — `getCdId()` exists.
+        /// `cdId` needs no mirror — `getCustomDeviceId()` exists.
         var userId: String?
         var note: String?
 
@@ -77,7 +77,7 @@ final class ProfileViewModel: MviViewModel<
                 properties: ["plan": "pro", "role": "qa", "app": "rorty-swiftui"]
             )
             UserDefaults.standard.set(Self.demoUserId, forKey: Self.userKey)
-            Pantrix.track("profile_login", attributes: ["userId": Self.demoUserId])
+            Pantrix.trackEvent("profile_login", attributes: ["userId": Self.demoUserId])
             setState {
                 $0.userId = Self.demoUserId
                 $0.note = "Logged in — subsequent events carry this user id."
@@ -85,23 +85,23 @@ final class ProfileViewModel: MviViewModel<
 
         case .setProperty:
             Pantrix.setUserProperty(key: "favorite_show", value: "Rick and Morty")
-            Pantrix.track("profile_property_set", attributes: ["key": "favorite_show"])
+            Pantrix.trackEvent("profile_property_set", attributes: ["key": "favorite_show"])
             setState { $0.note = "Set favorite_show = Rick and Morty" }
 
         case .setProperties:
             Pantrix.setUserProperties(["region": "eu", "tier": "beta"])
-            Pantrix.track("profile_properties_set", attributes: ["count": 2])
+            Pantrix.trackEvent("profile_properties_set", attributes: ["count": 2])
             setState { $0.note = "Set region = eu, tier = beta" }
 
         case .unsetProperty:
             Pantrix.removeUserProperty(key: "favorite_show")
-            Pantrix.track("profile_property_removed", attributes: ["key": "favorite_show"])
+            Pantrix.trackEvent("profile_property_removed", attributes: ["key": "favorite_show"])
             setState { $0.note = "Removed favorite_show" }
 
         case .logout:
             Pantrix.clearUser()
             UserDefaults.standard.removeObject(forKey: Self.userKey)
-            Pantrix.track("profile_logout")
+            Pantrix.trackEvent("profile_logout")
             // Deliberately does NOT clear the custom device id: it identifies the device, not the
             // person, and survives a log-out on both platforms.
             setState {
@@ -110,12 +110,12 @@ final class ProfileViewModel: MviViewModel<
             }
 
         case .setCdId:
-            Pantrix.setCdId(cdId: Self.demoCdId)
-            Pantrix.track("profile_cd_id_set")
+            Pantrix.setCustomDeviceId(Self.demoCdId)
+            Pantrix.trackEvent("profile_cd_id_set")
             setState { $0.note = "cdId set — later events carry it." }
 
         case .readCdId:
-            setState { $0.note = "getCdId() → \(Pantrix.getCdId() ?? "nil")" }
+            setState { $0.note = "getCustomDeviceId() → \(Pantrix.getCustomDeviceId() ?? "nil")" }
 
         case let .submitUserId(raw):
             let userId = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -125,7 +125,7 @@ final class ProfileViewModel: MviViewModel<
             }
             Pantrix.setUser(userId: userId, properties: ["source": "typed"])
             UserDefaults.standard.set(userId, forKey: Self.userKey)
-            Pantrix.track("profile_login", attributes: ["userId": userId, "source": "typed"])
+            Pantrix.trackEvent("profile_login", attributes: ["userId": userId, "source": "typed"])
             setState {
                 $0.userId = userId
                 $0.note = "Signed in as the id you typed."
@@ -138,7 +138,7 @@ final class ProfileViewModel: MviViewModel<
                 return
             }
             Pantrix.setUserProperty(key: "favorite_show", value: value)
-            Pantrix.track("profile_property_set", attributes: ["key": "favorite_show", "source": "typed"])
+            Pantrix.trackEvent("profile_property_set", attributes: ["key": "favorite_show", "source": "typed"])
             setState { $0.note = "Set favorite_show = \(value)" }
         }
     }
@@ -216,10 +216,10 @@ struct ProfileView: View {
             }
 
             Section {
-                row("Set a custom device id", "setCdId(\"rorty-device-7\") — rides on every later event", "iphone.badge.play") {
+                row("Set a custom device id", "setCustomDeviceId(\"rorty-device-7\") — rides on every later event", "iphone.badge.play") {
                     vm.onIntent(.setCdId)
                 }
-                row("Read it back", "getCdId() — nil before anything set one", "arrow.down.doc") {
+                row("Read it back", "getCustomDeviceId() — nil before anything set one", "arrow.down.doc") {
                     vm.onIntent(.readCdId)
                 }
             } header: {

@@ -57,7 +57,7 @@ final class EpisodesByIdsViewModel: MviViewModel<
 
         case let .selected(episode):
             Pantrix.trackInteraction(.click, attributes: ["target": "related_episode", "id": episode.id])
-            Pantrix.track("episode_opened", attributes: ["id": episode.id, "name": episode.name])
+            Pantrix.trackEvent("episode_opened", attributes: ["id": episode.id, "name": episode.name])
             setEffect { .navigate(.episodeDetail(episode)) }
         }
     }
@@ -74,7 +74,7 @@ final class EpisodesByIdsViewModel: MviViewModel<
                     $0.items = episodes
                     $0.message = episodes.isEmpty ? "No episodes." : nil
                 }
-                Pantrix.track("page_loaded", attributes: ["resource": "episode", "loaded": episodes.count])
+                Pantrix.trackEvent("page_loaded", attributes: ["resource": "episode", "loaded": episodes.count])
             }
         )
     }

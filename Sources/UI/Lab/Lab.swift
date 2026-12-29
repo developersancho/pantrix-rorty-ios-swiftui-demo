@@ -74,7 +74,7 @@ final class LabViewModel: MviViewModel<LabContract.State, LabContract.Intent, La
         switch intent {
         case .trackEvent:
             eventCounter += 1
-            Pantrix.track("lab_custom_event", attributes: ["source": "lab", "n": eventCounter])
+            Pantrix.trackEvent("lab_custom_event", attributes: ["source": "lab", "n": eventCounter])
             log("custom event sent (n=\(eventCounter))")
 
         case .trackInteraction:
@@ -94,18 +94,19 @@ final class LabViewModel: MviViewModel<LabContract.State, LabContract.Intent, La
                 // hands the body to a data delegate for async/completion-handler tasks, so this is
                 // the only way to get one — and doing it here is what makes the gap visible in the
                 // data rather than only in the docs.
-                let start = Pantrix.getCurrentTime()
+                let start = Date()
                 let (data, response) = try await session.data(from: Self.probeURL)
                 let http = response as? HTTPURLResponse
                 Pantrix.trackHttp(
                     url: Self.probeURL.absoluteString,
                     method: "GET",
-                    client: "urlsession-manual",
-                    statusCode: http?.statusCode,
                     startTime: start,
-                    endTime: Pantrix.getCurrentTime(),
+                    endTime: Date(),
+                    statusCode: http?.statusCode,
+                    // The body is recorded only if its type, read from here, is a text.
+                    responseHeaders: http?.allHeaderFields as? [String: String],
                     responseBody: String(decoding: data, as: UTF8.self),
-                    responseContentType: http?.value(forHTTPHeaderField: "Content-Type")
+                    client: "urlsession-manual"
                 )
                 return "manual: body attached (\(data.count) bytes) via trackHttp"
             }
@@ -118,9 +119,8 @@ final class LabViewModel: MviViewModel<LabContract.State, LabContract.Intent, La
                     )
                     return "failing UNEXPECTEDLY succeeded"
                 } catch {
-                    // Expected. The point is that the SDK recorded it at all — the Alamofire monitor
-                    // needs a response to build an event, so it drops failures entirely.
-                    return "failing: recorded with failureReason — Alamofire would have dropped it"
+                    // Expected. The point is that the SDK recorded it, without an answer.
+                    return "failing: recorded with failureReason"
                 }
             }
 
@@ -172,7 +172,7 @@ struct LabView: View {
     var body: some View {
         List {
             Section("Events") {
-                LabRow("Track a custom event", "Pantrix.track(\"lab_custom_event\", …)", "sparkles", element: "lab_track_event") {
+                LabRow("Track a custom event", "Pantrix.trackEvent(\"lab_custom_event\", …)", "sparkles", element: "lab_track_event") {
                     vm.onIntent(.trackEvent)
                 }
                 LabRow("Track an interaction", "trackInteraction(.longClick, …)", "hand.tap.fill", element: "lab_track_interaction") {
@@ -187,7 +187,7 @@ struct LabView: View {
                 LabRow("…the same, plus a response body", "trackHttp(responseBody:) — the only way on async", "square.and.pencil", element: "lab_http_manual_body") {
                     vm.onIntent(.httpManualBody)
                 }
-                LabRow("A request that fails", "captured here; the Alamofire path drops failures", "wifi.exclamationmark", element: "lab_http_failing") {
+                LabRow("A request that fails", "recorded without a statusCode, with a failureReason", "wifi.exclamationmark", element: "lab_http_failing") {
                     vm.onIntent(.httpFailing)
                 }
             } header: {
@@ -212,8 +212,8 @@ struct LabView: View {
                 LabRow("Send Feedback", "PantrixFeedback.show(from:)", "envelope.fill", element: "lab_send_feedback") {
                     PantrixFeedback.show(from: topViewController())
                 }
-                LabRow("Open Inspector", "PantrixInspector.present(from:) · or shake", "magnifyingglass", element: "lab_open_inspector") {
-                    PantrixInspector.present(from: topViewController())
+                LabRow("Open Inspector", "PantrixInspector.show(from:) · or shake", "magnifyingglass", element: "lab_open_inspector") {
+                    PantrixInspector.show(from: topViewController())
                 }
             }
 

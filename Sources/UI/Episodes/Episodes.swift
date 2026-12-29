@@ -64,7 +64,7 @@ final class EpisodesViewModel: PagedListViewModel<
             // No `trackInteraction(.click, …)` here: the row's `trackTaps` already emitted the
             // `ui_click`, and repeating it would double-count every tap. The business event is this
             // layer's to send — the interaction is the view's.
-            Pantrix.track("episode_opened", attributes: ["id": episode.id, "name": episode.name])
+            Pantrix.trackEvent("episode_opened", attributes: ["id": episode.id, "name": episode.name])
             setEffect { .navigate(.episodeDetail(episode)) }
         }
     }
@@ -101,7 +101,7 @@ struct EpisodesView: View {
                         // Without this the row is only tappable on its text, not across the gap to
                         // the trailing edge — a `List` row gives that for free, a `VStack` child does not.
                         .contentShape(Rectangle())
-                        .trackTaps("episode_row", metadata: ["id": episode.id]) {
+                        .trackTaps("episode_row", attributes: ["id": episode.id]) {
                             vm.onIntent(.selected(episode))
                         }
                         .padding(.horizontal)
@@ -172,7 +172,7 @@ struct EpisodeDetailView: View {
 
             Section {
                 Button {
-                    Pantrix.track("episode_characters_opened", attributes: [
+                    Pantrix.trackEvent("episode_characters_opened", attributes: [
                         "id": episode.id,
                         "count": episode.characterIds.count
                     ])
