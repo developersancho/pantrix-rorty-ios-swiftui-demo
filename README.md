@@ -200,7 +200,8 @@ Without `pantrixScrollContainer()` on the container, `trackScroll` has no named 
 
 [`project.yml`](project.yml) runs `pantrix-upload-dsym.sh` as the **last build phase**, reading the
 per-configuration `.pantrixrc*` credentials. Debug produces no dSYM (DWARF is in the binary), so the
-script no-ops there and uploads only on QaTest/Release.
+script no-ops there and uploads only on QaTest/Release. The second of its input files makes Xcode finish the dSYM
+before it runs the script; without it a clean build uploaded nothing.
 
 **The dSYM's project must be the crash's project.** Mixed up, the crash symbolicates to
 `status: "missing"` and the rollup filters it out entirely — which reads exactly like the crash was never

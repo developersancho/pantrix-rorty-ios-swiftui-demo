@@ -67,6 +67,9 @@ targets:
       path: PantrixRortySwiftUI-Info.plist
       properties:
         CFBundleDisplayName: $(BUNDLE_DISPLAY_NAME)
+        # From the settings below. Without these two lines the app was 1.0 (1), whatever they say.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations:
@@ -119,7 +122,10 @@ targets:
     postBuildScripts:
       - name: Upload dSYMs to Pantrix
         basedOnDependencyAnalysis: false   # dSYMs change every build → always run
-        inputFiles: [ "${DWARF_DSYM_FOLDER_PATH}" ]
+        inputFiles:
+          - $(DWARF_DSYM_FOLDER_PATH)
+          # Because of this one Xcode has finished the dSYM before it runs the script. A clean build uploaded none without it.
+          - $(DWARF_DSYM_FOLDER_PATH)/$(DWARF_DSYM_FILE_NAME)/Contents/Resources/DWARF/$(EXECUTABLE_NAME)
         script: |
           # QaTest and Release are DIFFERENT Pantrix projects, so they need DIFFERENT CI keys. The
           # dSYM's project must be the crash's project — mismatch them and the crash symbolicates to
