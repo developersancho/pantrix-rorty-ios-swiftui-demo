@@ -319,7 +319,7 @@ private struct PrivacySheet: View {
                 } header: {
                     Text("Requested by this app")
                 } footer: {
-                    Text("Requested, not decided: `enableRemoteConfig` is on, and remote config is a full override. A project with no SDK Config row gets the backend baseline — `trackHttpBody false`, `keepSentEvents false` — which silently wins over everything above.")
+                    Text("`enableRemoteConfig` is on: a setting saved for this project on the console's SDK config page takes the place of the one above. With nothing saved there, these apply.")
                 }
                 Section("Available but NOT set in this demo") {
                     Text("screenBlocklist · httpUrlBlocklist · httpHeadersBlocklist")

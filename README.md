@@ -117,12 +117,9 @@ struct PantrixRortySwiftUIApp: App {
 }
 ```
 
-**`config.enableRemoteConfig = true` makes everything above a request, not a decision.** Remote config is
-a full override: a project with no SDK Config row gets the backend's baseline, which has
-`trackHttpBody = false` and `keepSentEvents = false`. On a brand new project that silently turns body
-capture off and deletes events after upload. Measured here: with the flag off a manual `trackHttp` carried
-2719 bytes; with it on, the field never arrived. Set the project's SDK Config row before trusting the
-local config.
+**`config.enableRemoteConfig` is on, as by default.** A setting that is saved for this project on the console's "SDK config" page
+takes the place of the app's, at the start and in an open app within seconds. With nothing saved there, the app's apply. So if the
+Lab shows no response bodies, or the Inspector looks empty, look at that page first.
 
 ## 7. HTTP tracking — the URLSession path
 
@@ -274,11 +271,11 @@ Building it surfaced four SDK-side problems that the UIKit demo could not reach.
 | **`trackScroll` emitted nothing on iOS 18+** — its offset went through `preference` / `onPreferenceChange`, which stops propagating during a scroll. Measured: the `GeometryReader` evaluated 162 times across one swipe (0 → 822pt) while `onPreferenceChange` fired **once**, with `0`. Fixed in `1.0.0-beta.14`. | Nothing else in the repo scrolled a tracked SwiftUI view |
 | **`trackDrag` took the ScrollView's scrolling away** — a SwiftUI `DragGesture` says nothing to `UIScrollView`'s pan, whatever `simultaneousGesture` implies. Three full swipes moved the list by zero. It now owns a `UIPanGestureRecognizer` whose delegate allows simultaneous recognition. Fixed in `1.0.0-beta.14`. | Same |
 | **Stack overflow reports `SIGBUS`, not `SIGSEGV`** on iOS — the guard page is a protection failure, and the record arrives with ~6 frames because there is no stack left to unwind. Three sibling demos carried the macOS answer. | Running the Crash Lab and reading the record instead of the label |
-| **A new project's remote config silently overrides the app** — no SDK Config row means `trackHttpBody = false` and `keepSentEvents = false`, so body capture is off and the Inspector looks empty. | Three brand-new Pantrix projects, created for this demo |
+| **A new project's remote config silently overrode the app**: without settings of its own the server sent its defaults, `trackHttpBody = false` and `keepSentEvents = false`, so body capture was off and the Inspector looked empty. Since December 2026 it sends only what was saved. | Three brand-new Pantrix projects, created for this demo |
 
 Neither of the first two failed loudly, and both survived a green test suite: the SDK's unit tests drive
 the extracted handlers and never exercise SwiftUI's delivery path. That is why `PantrixSwiftUI` is now
-exempt from the SDK's coverage gate and guarded by a by-hand demo run in its release checklist instead.
+exempt from the SDK's coverage gate and guarded by a by-hand demo run before a release instead.
 
 # App structure
 
