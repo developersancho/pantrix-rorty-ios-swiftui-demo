@@ -145,6 +145,16 @@ schemes:
       config: Debug
     archive:
       config: Debug
+      postActions: &send-app-size
+        # The console shows how large each version is. That needs the archive, which the build phase above comes too early for.
+        # Like the dSYMs, each variant goes to its own project: .pantrixrc.debug, .qatest or .release, none of them in git.
+        - name: Send the size of the app to Pantrix
+          settingsTarget: PantrixRortySwiftUI
+          script: |
+            export PANTRIX_CONFIG="$SRCROOT/.pantrixrc.$(printf '%s' "$CONFIGURATION" | tr 'A-Z' 'a-z')"
+            SIZE="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-spm/Scripts/pantrix-upload-app-size.sh"
+            [ -f "$SIZE" ] || SIZE="$SRCROOT/../../sdk/ios/pantrix-sdk-ios/Scripts/pantrix-upload-app-size.sh"
+            "$SIZE" --archive "$ARCHIVE_PATH" > /tmp/pantrix-app-size-rorty-swiftui.log 2>&1
   PantrixRortySwiftUI-QaTest:
     build:
       targets:
@@ -153,6 +163,7 @@ schemes:
       config: QaTest
     archive:
       config: QaTest
+      postActions: *send-app-size
   PantrixRortySwiftUI-Release:
     build:
       targets:
@@ -161,3 +172,4 @@ schemes:
       config: Release
     archive:
       config: Release
+      postActions: *send-app-size
