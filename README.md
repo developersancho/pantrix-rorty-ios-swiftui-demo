@@ -1,7 +1,7 @@
 # Pantrix Rorty — SwiftUI demo
 
 A from-scratch **SwiftUI** sample app that integrates the published
-[Pantrix iOS SDK](https://github.com/developersancho/pantrix-sdk-ios-spm) (`1.0.0-beta.14`) and uses the
+[Pantrix iOS SDK](https://github.com/develappsancho/pantrix-sdk-ios-package) and uses the
 [Rick & Morty REST API](https://rickandmortyapi.com/documentation#rest) as its data source. It is the
 sibling of [`pantrix-rorty-ios-uikit-demo`](../pantrix-rorty-ios-uikit-demo) and covers the same SDK
 surface from the other side of the framework divide.
@@ -40,12 +40,12 @@ matter once something crashes.
 ```yaml
 packages:
   Pantrix:
-    url: https://github.com/developersancho/pantrix-sdk-ios-spm
-    exactVersion: "1.0.0-beta.14"
+    url: https://github.com/develappsancho/pantrix-sdk-ios-package
+    exactVersion: "1.0.0"
 ```
 
-**`exactVersion`, not `from:`** — SPM's `from:` range excludes pre-releases, so `from: "1.0.0"` resolves to
-nothing while every published version is a beta.
+An app of your own can say `from: "1.0.0"`. This one names the version it was tried with. While the SDK is being worked on,
+[`project.yml`](project.yml) takes it from the checkout next to this repo instead: swap the `path:` line there for these two.
 
 No Alamofire entry here, and that is the point of this demo. `PantrixAlamofire` ships as **source** so it
 compiles against the consumer's copy; an app that has no Alamofire simply doesn't link that product.

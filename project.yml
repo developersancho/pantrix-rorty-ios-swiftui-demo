@@ -11,9 +11,8 @@ configs:
   Debug: debug
   QaTest: release
   Release: release
-# Everything comes in over SPM. The SDK is the PUBLISHED package (exact beta pin — a pre-release
-# needs exactVersion, `from:` would skip betas). NO Alamofire here: this demo exercises the SDK's
-# other HTTP path, `Pantrix.instrumentedSession()`.
+# Everything comes in over SPM. NO Alamofire here: this demo exercises the SDK's other HTTP path,
+# `Pantrix.instrumentedSession()`.
 packages:
   Pantrix:
     # LOCAL SDK SOURCE (the pantrix-sdk-ios checkout next to this repo), so a demo build runs the SDK
@@ -21,8 +20,8 @@ packages:
     # package. To go back to the PUBLISHED binary package, swap the `path:` line for the two
     # commented lines and run `Scripts/gen-demo.sh <this dir>` from the SDK repo.
     path: ../../sdk/ios/pantrix-sdk-ios
-    # url: https://github.com/developersancho/pantrix-sdk-ios-spm
-    # exactVersion: "1.0.0-beta.15"
+    # url: https://github.com/develappsancho/pantrix-sdk-ios-package
+    # exactVersion: "1.0.0"
   Kingfisher:
     url: https://github.com/onevcat/Kingfisher
     from: "7.0.0"
@@ -131,7 +130,7 @@ targets:
           esac
           # The uploader ships in the package: in the SPM checkout for the published package, in the SDK
           # repo itself when `Pantrix` is the local path above.
-          UPLOADER="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-spm/Scripts/pantrix-upload-dsym.sh"
+          UPLOADER="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-package/Scripts/pantrix-upload-dsym.sh"
           [ -f "$UPLOADER" ] || UPLOADER="$SRCROOT/../../sdk/ios/pantrix-sdk-ios/Scripts/pantrix-upload-dsym.sh"
           "$UPLOADER" > /tmp/pantrix-dsym-swiftui-buildphase.log 2>&1 || true
 # One scheme per variant — the iOS analogue of Android's Build Variant dropdown. Shared so
@@ -152,7 +151,7 @@ schemes:
           settingsTarget: PantrixRortySwiftUI
           script: |
             export PANTRIX_CONFIG="$SRCROOT/.pantrixrc.$(printf '%s' "$CONFIGURATION" | tr 'A-Z' 'a-z')"
-            SIZE="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-spm/Scripts/pantrix-upload-app-size.sh"
+            SIZE="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/pantrix-sdk-ios-package/Scripts/pantrix-upload-app-size.sh"
             [ -f "$SIZE" ] || SIZE="$SRCROOT/../../sdk/ios/pantrix-sdk-ios/Scripts/pantrix-upload-app-size.sh"
             "$SIZE" --archive "$ARCHIVE_PATH" > /tmp/pantrix-app-size-rorty-swiftui.log 2>&1
   PantrixRortySwiftUI-QaTest:
