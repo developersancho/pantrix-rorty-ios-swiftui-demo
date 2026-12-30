@@ -83,7 +83,7 @@ struct PantrixRortySwiftUIApp: App {
         // No call for the crash capture: `initialize` starts it, because the app links PantrixCrash.
 
         var inspectorConfig = InspectorConfig()
-        inspectorConfig.enableShakeGesture = true
+        inspectorConfig.showFloatingButton = true
         PantrixInspector.enable(inspectorConfig)
 
         PantrixFeedback.enable()
