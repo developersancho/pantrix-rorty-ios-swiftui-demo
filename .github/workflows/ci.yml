@@ -22,7 +22,8 @@ concurrency:
 jobs:
   checks:
     name: Tests, analyze, SwiftLint and MQ
-    runs-on: macos-26
+    # The Pantrix SDK needs Xcode 27.3. This image has it, but not as its default: DEVELOPER_DIR below names it.
+    runs-on: xcode-27
     timeout-minutes: 45
     permissions:
       contents: read
@@ -34,6 +35,7 @@ jobs:
     env:
       GPR_USER: ${{ github.repository_owner }}
       GPR_TOKEN: ${{ secrets.MQ_PACKAGES_TOKEN }}
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
       PROJECT: PantrixRortySwiftUI.xcodeproj
       SCHEME: PantrixRortySwiftUI-Debug
     steps:

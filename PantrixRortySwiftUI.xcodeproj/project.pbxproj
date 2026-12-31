@@ -76,7 +76,6 @@
 		24FEA79D358C361B959DC6F2 /* Episodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Episodes.swift; sourceTree = "<group>"; };
 		2EB0CF9213A5BF1D47BC78E2 /* Repositories.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Repositories.swift; sourceTree = "<group>"; };
 		335482DBC3402717835230EB /* UseCasesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UseCasesTests.swift; sourceTree = "<group>"; };
-		3EBD87A4B88C67410FB77258 /* pantrix-sdk-ios */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "pantrix-sdk-ios"; path = "../../sdk/ios/pantrix-sdk-ios"; sourceTree = SOURCE_ROOT; };
 		48F01C8523CD8FB194693F0E /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
 		4C1C14066D51CDDE42909F7A /* CharactersByIds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharactersByIds.swift; sourceTree = "<group>"; };
 		4E728419B7944C892B0F8E52 /* DemoCrashCxx.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = DemoCrashCxx.mm; sourceTree = "<group>"; };
@@ -136,7 +135,6 @@
 		06ACFE6C88B77FD649F52A45 = {
 			isa = PBXGroup;
 			children = (
-				72C3602701D3828255E67EF7 /* Packages */,
 				3AB9FA40EC217221D2EF75E5 /* Sources */,
 				EAFA2A46195DCADA5BA673E1 /* Tests */,
 				C82244CD126A5B7BF0A70816 /* Products */,
@@ -247,14 +245,6 @@
 				88A81F45A9D0FE4519900D38 /* UseCases */,
 			);
 			path = Domain;
-			sourceTree = "<group>";
-		};
-		72C3602701D3828255E67EF7 /* Packages */ = {
-			isa = PBXGroup;
-			children = (
-				3EBD87A4B88C67410FB77258 /* pantrix-sdk-ios */,
-			);
-			name = Packages;
 			sourceTree = "<group>";
 		};
 		7EF3CF2196F8C35CC4AD887E /* Repositories */ = {
@@ -462,8 +452,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				B8ADE3C3AB3F15B69EF13EAC /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */,
 				9EBBA826992CCBD42B54E0D1 /* XCRemoteSwiftPackageReference "Resolver" */,
-				87E0EEE8EE58329E18656F0B /* XCLocalSwiftPackageReference "../../sdk/ios/pantrix-sdk-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C82244CD126A5B7BF0A70816 /* Products */;
@@ -912,13 +902,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		87E0EEE8EE58329E18656F0B /* XCLocalSwiftPackageReference "../../sdk/ios/pantrix-sdk-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../sdk/ios/pantrix-sdk-ios";
-		};
-/* End XCLocalSwiftPackageReference section */
-
 /* Begin XCRemoteSwiftPackageReference section */
 		9EBBA826992CCBD42B54E0D1 /* XCRemoteSwiftPackageReference "Resolver" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -936,27 +919,40 @@
 				minimumVersion = 7.0.0;
 			};
 		};
+		E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/develappsancho/pantrix-sdk-ios-package";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		5C8C30FD76889588EEAB81AD /* PantrixInspector */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = PantrixInspector;
 		};
 		5E87599640C5F78828301C66 /* PantrixInspectorNoop */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = PantrixInspectorNoop;
 		};
 		62BF04B92300386762D546CD /* PantrixFeedback */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = PantrixFeedback;
 		};
 		93D6D680050D90FED8BC9DAD /* PantrixSwiftUI */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = PantrixSwiftUI;
 		};
 		A70B986E2690E456F75774CE /* Pantrix */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = Pantrix;
 		};
 		B05197D6A651DE3EE4DAFEF1 /* Kingfisher */ = {
@@ -971,10 +967,12 @@
 		};
 		E4280F9E92B50BC820E0B5DE /* PantrixFeedbackNoop */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = PantrixFeedbackNoop;
 		};
 		F34C46994669E661166A679F /* PantrixCrash */ = {
 			isa = XCSwiftPackageProductDependency;
+			package = E964055A04295D4FD32A793E /* XCRemoteSwiftPackageReference "pantrix-sdk-ios-package" */;
 			productName = PantrixCrash;
 		};
 /* End XCSwiftPackageProductDependency section */

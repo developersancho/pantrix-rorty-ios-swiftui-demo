@@ -44,8 +44,8 @@ packages:
     exactVersion: "1.0.0"
 ```
 
-An app of your own can say `from: "1.0.0"`. This one names the version it was tried with. While the SDK is being worked on,
-[`project.yml`](project.yml) takes it from the checkout next to this repo instead: swap the `path:` line there for these two.
+An app of your own can say `from: "1.0.0"`. This one names the version it was tried with. To try an SDK that is
+being worked on, [`project.yml`](project.yml) can take it from the checkout next to this repo: swap these two for the `path:` line there.
 
 No Alamofire entry here, and that is the point of this demo. `PantrixAlamofire` ships as **source** so it
 compiles against the consumer's copy; an app that has no Alamofire simply doesn't link that product.
