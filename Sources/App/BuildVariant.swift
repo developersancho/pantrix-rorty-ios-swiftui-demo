@@ -61,7 +61,7 @@ enum BuildVariant {
     /// SDK ingest token for this variant's Pantrix project. Must match the variant's bundle id.
     var ingestToken: String {
         switch self {
-        case .debug: return "px_tpvqhf3i6niecswvds8i5fpaxy9ykchqpw53"
+        case .debug: return "px_ob82w4wvjakpk73q7b4la745oqqz1zobvg00"
         case .qaTest: return "px_6if8hdp5rua698akfoqzxjunnsoiyufaz64l"
         case .release: return "px_l2r2eu3kux8nwuq0i4gj0palf798d1t23f9x"
         }
